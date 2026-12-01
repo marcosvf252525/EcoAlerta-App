@@ -41,17 +41,17 @@ public class RecommendationEngineTest {
     public void test04_TempHumidityRecommendation_LimiteInferiorHumedad() {
         float temp = 20.0f;
         float humidity = 29.9f;
-        String expected = "✅ Temperatura confortable. Humedad baja: Usa humidificador para evitar sequedad.";
+        String expected = "✅ Zona de confort térmico. 💧 Aire muy seco: Puede irritar ojos y garganta.";
         String actual = RecommendationEngine.getTempHumidityRecommendation(temp, humidity);
         assertEquals(expected, actual);
     }
 
-    // CA001 - Test 5: Clasificación Temperatura (Límite Superior de Confort)
+    // CA001 - Test 5: Clasificación Temperatura (Límite Superior de Confort: 25 °C)
     @Test
     public void test05_TempHumidityRecommendation_TempLimiteConfort() {
-        float temp = 26.0f;
+        float temp = 25.0f;
         float humidity = 50.0f;
-        String expected = "✅ Temperatura confortable. Humedad ideal.";
+        String expected = "✅ Zona de confort térmico. ✅ Humedad en rango óptimo.";
         String actual = RecommendationEngine.getTempHumidityRecommendation(temp, humidity);
         assertEquals(expected, actual);
     }
